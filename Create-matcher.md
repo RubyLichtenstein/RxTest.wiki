@@ -1,5 +1,3 @@
-## Create Matcher
-
 #### 1. From scratch
 With help of createMatcher()
 
