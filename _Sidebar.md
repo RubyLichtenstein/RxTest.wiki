@@ -1,3 +1,4 @@
+* [Examples](https://github.com/RubyLichtenstein/RxTest/wiki/Examples)
 * Components
   * [Matchers](https://github.com/RubyLichtenstein/RxTest/wiki/Matchers)
   * [Assertions](https://github.com/RubyLichtenstein/RxTest/wiki/Assertions)
