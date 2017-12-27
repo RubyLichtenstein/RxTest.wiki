@@ -1,3 +1,5 @@
+Code example for assertion on test consumer 
+
 - Complete 
 ```kotlin
 Observable.just("Hello RxTest!")
