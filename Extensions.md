@@ -1,6 +1,3 @@
-
-### Extensions
-
 ```kotlin
 Maybe.test{
 
