@@ -10,9 +10,6 @@ Observable.just("Hello RxTest!")
 - Not complete
 ```kotlin
 PublishSubject.create<String>()
-    .apply {
-       onNext("Hello!")
-    }
     .test {
        it should notComplete()
      }
