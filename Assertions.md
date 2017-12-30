@@ -1,5 +1,4 @@
-### Assertions
-
+Assertions are extension functions to test consumer 
 - `should <Matcher>`
 - `shouldHave <Matcher>`
 - `shouldBe <Matcher>`
