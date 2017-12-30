@@ -1,5 +1,5 @@
 * [Home](https://github.com/RubyLichtenstein/RxTest/wiki)
-* [Introdaction]()
+* [Introduction](https://github.com/RubyLichtenstein/RxTest/wiki/Introduction)
 * [Examples](https://github.com/RubyLichtenstein/RxTest/wiki/Examples)
 * Components
   * [Matchers](https://github.com/RubyLichtenstein/RxTest/wiki/Matchers)
