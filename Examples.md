@@ -1,20 +1,20 @@
-Code example for assertion on test consumer 
+Assertions code example
 
-- complete 
+- complete()
 ```kotlin
 Observable.just("Hello RxTest!")
     .test {
         it should complete()
     }
 ```
-- not complete
+- notComplete()
 ```kotlin
 PublishSubject.create<String>()
     .test {
        it should notComplete()
      }
 ```
-- `error(error: Throwable)`
+- error(error: Throwable)
 ```kotlin
 val assertionError = AssertionError()
 PublishSubject.create<String>()
@@ -25,7 +25,7 @@ PublishSubject.create<String>()
             it shouldHave error(assertionError)
         }
 ```
-- `error(errorClass: Class<out Throwable>)`
+- error(errorClass: Class<out Throwable>)
 ```kotlin
 PublishSubject.create<String>()
         .apply {
@@ -35,7 +35,7 @@ PublishSubject.create<String>()
             it shouldHave error(AssertionError::class.java)
         }
 ```
-- `error(errorPredicate: (Throwable) -> Boolean)`
+- error(errorPredicate: (Throwable) -> Boolean)
 ```kotlin
 val assertionError = AssertionError()
 PublishSubject.create<String>()
@@ -46,7 +46,7 @@ PublishSubject.create<String>()
             it shouldHave error(Predicate { it == assertionError })
         } 
 ```
-- `noErrors()`
+- noErrors()
 ```kotlin
 PublishSubject.create<String>()
         .test {
