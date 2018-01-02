@@ -1,4 +1,4 @@
-### Matchers
+#### Matchers are the "state" of the test consumer we want to assert 
 
 - `complete()`
 - `notComplete()`
