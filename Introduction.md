@@ -1,4 +1,4 @@
-## RxTest is a Kotlin DSL for testing RxJava.
+## RxTest is a Kotlin DSL for testing RxJava inspired by Scala test.
 
 #### Main features 
 
