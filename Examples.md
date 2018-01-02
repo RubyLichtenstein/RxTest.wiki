@@ -33,7 +33,7 @@ PublishSubject.create<String>()
             it shouldHave error(AssertionError::class.java)
         }
 ```
-- error(errorPredicate: (Throwable) -> Boolean)
+- ### error(errorPredicate: (Throwable) -> Boolean)
 ```kotlin
 val assertionError = AssertionError()
 PublishSubject.create<String>()
@@ -44,14 +44,14 @@ PublishSubject.create<String>()
             it shouldHave error(Predicate { it == assertionError })
         } 
 ```
-- noErrors()
+- ### noErrors()
 ```kotlin
 PublishSubject.create<String>()
         .test {
             it shouldHave noErrors()
         } 
 ```
-- value(t: T)
+- ### value(t: T)
 ```kotlin
 val value = "a"
 val obs = Observable.just(value)
@@ -63,7 +63,7 @@ obs.test {
     it shouldEmit value
 }
 ```
-- value(predicate: (T) -> Boolean)` 
+- ### value(predicate: (T) -> Boolean)` 
 ```kotlin
 val value = "a"
 val obs = Observable.just(value)
@@ -76,7 +76,7 @@ obs.test {
     it shouldEmit Predicate { it == value }
 }
 ```
-- values(vararg values: T) 
+- ### values(vararg values: T) 
 ```kotlin
 val obs = Observable.just("Hello", "RxTest")
 
@@ -88,7 +88,7 @@ obs.test {
     it shouldEmit values("Hello", "RxTest")
 }
 ```
-- valueSequence(sequence: Iterable<T>) 
+- ### valueSequence(sequence: Iterable<T>) 
 ```kotlin
 val valueSequence = listOf("Hello", "RxTest")
 val obs = Observable.fromIterable(valueSequence)
@@ -97,7 +97,7 @@ obs.test {
     it shouldEmit valueSequence(valueSequence)
 }
 ```
-- valueSet(set: Collection<T>) 
+- ### valueSet(set: Collection<T>) 
 ```kotlin
 val valueSequence = listOf("Hello", "RxTest")
 val obs = Observable.fromIterable(valueSequence)
@@ -106,7 +106,7 @@ obs.test {
     it shouldEmit valueSet(valueSequence)
 }
 ```
-- valueOnly(vararg values: T) 
+- ### valueOnly(vararg values: T) 
 ```kotlin
 ReplaySubject.create<String>()
         .also {
@@ -118,14 +118,14 @@ ReplaySubject.create<String>()
         }
 
 ```
-- valueCount(count: Int) 
+- ### valueCount(count: Int) 
 ```kotlin
 Observable.just("Bloop")
         .test {
             it shouldHave valueCount(1)
         }
 ```
-- never(t: T) 
+- ### never(t: T) 
 ```kotlin
 val value = "a"
 val never = "b"
@@ -141,7 +141,7 @@ val valuePredicate = Predicate { v: String -> v == never }
     }
 
 ```
-- never(predicate: (T) -> Boolean) 
+- ### never(predicate: (T) -> Boolean) 
 ```kotlin
 val value = "a"
 val never = "b"
@@ -157,7 +157,7 @@ val valuePredicate = Predicate { v: String -> v == never }
     }
 
 ```
-- valueAt(index: Int, value: T)
+- ### valueAt(index: Int, value: T)
 ```kotlin
 val value0 = "a"
 val value1 = "b"
@@ -169,7 +169,7 @@ obs.test {
 }
 
 ```
-- valueAt(index: Int, valuePredicate: (T) -> Boolean) 
+- ### valueAt(index: Int, valuePredicate: (T) -> Boolean) 
 ```kotlin
 val value0 = "a"
 val value1 = "b"
@@ -180,14 +180,14 @@ obs.test {
     it shouldHave valueAt(1, Predicate { value -> value == value1 })
 }
 ```
-- empty() 
+- ### empty() 
 ```kotlin
 PublishSubject.create<String>()
         .test {
             it shouldBe empty()
         }
 ```
-- timeout() 
+- ### timeout() 
 ```kotlin
 val scheduler = TestScheduler()
 Observable
@@ -197,7 +197,7 @@ Observable
             it shouldHave timeout()
         }
 ```
-- noTimeout()
+- ### noTimeout()
 ```kotlin
 val scheduler = TestScheduler()
 Observable
@@ -206,7 +206,7 @@ Observable
             it shouldHave noTimeout()
         }
 ``` 
-- subscribed()
+- ### subscribed()
 ```kotlin
 Observable.just("Wabba Labba!")
         .apply {
@@ -216,14 +216,14 @@ Observable.just("Wabba Labba!")
             }
         }
 ```  
-- notSubscribed()
+- ### notSubscribed()
 ```kotlin
 TestObserver<String>()
         .apply { 
             should(notSubscribed())
         }
 ```  
-- failure(errorPredicate: (Throwable) -> Boolean, vararg values: T)
+- ### failure(errorPredicate: (Throwable) -> Boolean, vararg values: T)
 ```kotlin
 val value0 = "a"
 val value1 = "b"
@@ -240,7 +240,7 @@ obs.test {
     it shouldHave failure(Predicate { true }, value0, value1)
 }
 ```  
-- failure(error: Class<out Throwable>, vararg values: T)
+- ### failure(error: Class<out Throwable>, vararg values: T)
 ```kotlin
 val value0 = "a"
 val value1 = "b"
@@ -257,7 +257,7 @@ obs.test {
     it shouldHave failure(Throwable::class.java, value0, value1)
 }
 ```  
-- failureAndMessage(error: Class<out Throwable>, message: String, vararg values: T)
+- ### failureAndMessage(error: Class<out Throwable>, message: String, vararg values: T)
 ```kotlin
 val value0 = "a"
 val value1 = "b"
@@ -274,7 +274,7 @@ obs.test {
     it shouldHave failureAndMessage(Throwable::class.java, errorMessage, value0, value1)
 }
 ```  
-- result(vararg values: T)
+- ### result(vararg values: T)
 ```kotlin
 val value0 = "a"
 val value1 = "b"
@@ -284,7 +284,7 @@ Observable.just(values)
             it shouldHave result(values)
         }
 ```  
-- terminate()
+- ### terminate()
 ```kotlin
 Observable.just(item0)
         .test {
