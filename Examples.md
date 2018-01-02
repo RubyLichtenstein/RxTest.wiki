@@ -65,59 +65,235 @@ obs.test {
     it shouldEmit value
 }
 ```
-- `value(predicate: (T) -> Boolean)` 
+- value(predicate: (T) -> Boolean)` 
 ```kotlin
+val value = "a"
+val obs = Observable.just(value)
+
+obs.test {
+    it shouldHave value(Predicate { it == value })
+}
+
+obs.test {
+    it shouldEmit Predicate { it == value }
+}
+```
+- values(vararg values: T) 
+```kotlin
+val obs = Observable.just("Hello", "RxTest")
+
+obs.test {
+    it shouldEmit values("Hello", "RxTest")
+}
+
+obs.test {
+    it shouldEmit values("Hello", "RxTest")
+}
+```
+- valueSequence(sequence: Iterable<T>) 
+```kotlin
+val valueSequence = listOf("Hello", "RxTest")
+val obs = Observable.fromIterable(valueSequence)
+
+obs.test {
+    it shouldEmit valueSequence(valueSequence)
+}
+```
+- valueSet(set: Collection<T>) 
+```kotlin
+val valueSequence = listOf("Hello", "RxTest")
+val obs = Observable.fromIterable(valueSequence)
+
+obs.test {
+    it shouldEmit valueSet(valueSequence)
+}
+```
+- valueOnly(vararg values: T) 
+```kotlin
+ReplaySubject.create<String>()
+        .also {
+            it.onNext("Hello")
+            it.onNext("Kotlin")
+        }
+        .test {
+            it shouldEmit valueOnly("Hello", "Kotlin")
+        }
 
 ```
-- `values(vararg values: T)` 
+- valueCount(count: Int) 
 ```kotlin
+Observable.just("Bloop")
+        .test {
+            it shouldHave valueCount(1)
+        }
+```
+- never(t: T) 
+```kotlin
+val value = "a"
+val never = "b"
+val obs = Observable.just(value)
+val valuePredicate = Predicate { v: String -> v == never }
+
+    obs.test {
+        it should never(never)
+    }
+
+    obs.test {
+        it shouldNeverEmit never
+    }
 
 ```
-- `valueSequence(sequence: Iterable<T>)` 
+- never(predicate: (T) -> Boolean) 
 ```kotlin
+val value = "a"
+val never = "b"
+val obs = Observable.just(value)
+val valuePredicate = Predicate { v: String -> v == never }
+
+    obs.test {
+        it should never(valuePredicate)
+    }
+
+    obs.test {
+        it shouldNeverEmit valuePredicate
+    }
 
 ```
-- `valueSet(set: Collection<T>)` 
+- valueAt(index: Int, value: T)
 ```kotlin
+val value0 = "a"
+val value1 = "b"
+val obs = Observable.just(value0, value1)
+
+obs.test {
+    it shouldHave valueAt(0, value0)
+    it shouldHave valueAt(1, value1)
+}
 
 ```
-- `valueOnly(vararg values: T)` 
+- valueAt(index: Int, valuePredicate: (T) -> Boolean) 
 ```kotlin
+val value0 = "a"
+val value1 = "b"
+val obs = Observable.just(value0, value1)
 
+obs.test {
+    it shouldHave valueAt(0, Predicate { value -> value == value0 })
+    it shouldHave valueAt(1, Predicate { value -> value == value1 })
+}
 ```
-- `valueCount(count: Int)` 
+- empty() 
 ```kotlin
-
+PublishSubject.create<String>()
+        .test {
+            it shouldBe empty()
+        }
 ```
-- `never(t: T)` 
+- timeout() 
 ```kotlin
-
+val scheduler = TestScheduler()
+Observable
+        .interval(100, TimeUnit.MILLISECONDS, scheduler)
+        .test {
+            it.await(50, TimeUnit.MILLISECONDS)
+            it shouldHave timeout()
+        }
 ```
-- `never(predicate: (T) -> Boolean)` 
+- noTimeout()
 ```kotlin
-
-```
-- `valueAt(index: Int, value: T)` 
+val scheduler = TestScheduler()
+Observable
+        .interval(100, TimeUnit.MILLISECONDS, scheduler)
+        .test {
+            it shouldHave noTimeout()
+        }
+``` 
+- subscribed()
 ```kotlin
-
-```
-- `valueAt(index: Int, valuePredicate: (T) -> Boolean)` 
+Observable.just("Wabba Labba!")
+        .apply {
+            subscribe({ })
+            test {
+                it should subscribed()
+            }
+        }
+```  
+- notSubscribed()
 ```kotlin
-
-```
-- `empty()` 
+TestObserver<String>()
+        .apply { 
+            should(notSubscribed())
+        }
+```  
+- failure(errorPredicate: (Throwable) -> Boolean, vararg values: T)
 ```kotlin
+val value0 = "a"
+val value1 = "b"
+val errorMessage = "Error"
+val error = Throwable(errorMessage)
+val obs = ReplaySubject.create<String>()
+        .also {
+            it.onNext(value0)
+            it.onNext(value1)
+            it.onError(error)
+        }
 
-```
-- `timeout()` 
+obs.test {
+    it shouldHave failure(Predicate { true }, value0, value1)
+}
+```  
+- failure(error: Class<out Throwable>, vararg values: T)
 ```kotlin
+val value0 = "a"
+val value1 = "b"
+val errorMessage = "Error"
+val error = Throwable(errorMessage)
+val obs = ReplaySubject.create<String>()
+        .also {
+            it.onNext(value0)
+            it.onNext(value1)
+            it.onError(error)
+        }
 
-```
-- `noTimeout()` 
-- `subscribed()` 
-- `notSubscribed()` 
-- `failure(errorPredicate: (Throwable) -> Boolean, vararg values: T)` 
-- `failure(error: Class<out Throwable>, vararg values: T)` 
-- `failureAndMessage(error: Class<out Throwable>, message: String, vararg values: T)` 
-- `result(vararg values: T)` 
-- `terminate()` 
+obs.test {
+    it shouldHave failure(Throwable::class.java, value0, value1)
+}
+```  
+- failureAndMessage(error: Class<out Throwable>, message: String, vararg values: T)
+```kotlin
+val value0 = "a"
+val value1 = "b"
+val errorMessage = "Error"
+val error = Throwable(errorMessage)
+val obs = ReplaySubject.create<String>()
+        .also {
+            it.onNext(value0)
+            it.onNext(value1)
+            it.onError(error)
+        }
+
+obs.test {
+    it shouldHave failureAndMessage(Throwable::class.java, errorMessage, value0, value1)
+}
+```  
+- result(vararg values: T)
+```kotlin
+val value0 = "a"
+val value1 = "b"
+val values = listOf(value0, value1)
+Observable.just(values)
+        .test {
+            it shouldHave result(values)
+        }
+```  
+- terminate()
+```kotlin
+Observable.just(item0)
+        .test {
+            it should terminate()
+        }
+Observable.error<String>(Throwable())
+        .test {
+            it should terminate()
+        }
+```  
