@@ -1,20 +1,18 @@
-Assertions code example
-
-- complete()
+- ### complete()
 ```kotlin
 Observable.just("Hello RxTest!")
     .test {
         it should complete()
     }
 ```
-- notComplete()
+- ### notComplete()
 ```kotlin
 PublishSubject.create<String>()
     .test {
        it should notComplete()
      }
 ```
-- error(error: Throwable)
+- ### error(error: Throwable)
 ```kotlin
 val assertionError = AssertionError()
 PublishSubject.create<String>()
@@ -25,7 +23,7 @@ PublishSubject.create<String>()
             it shouldHave error(assertionError)
         }
 ```
-- error(errorClass: Class<out Throwable>)
+- ### error(errorClass: Class<out Throwable>)
 ```kotlin
 PublishSubject.create<String>()
         .apply {
