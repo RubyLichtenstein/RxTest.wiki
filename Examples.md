@@ -53,9 +53,17 @@ PublishSubject.create<String>()
             it shouldHave noErrors()
         } 
 ```
-- `value(t: T)`
+- value(t: T)
 ```kotlin
+val value = "a"
+val obs = Observable.just(value)
+obs.test {
+    it shouldHave value(value)
+}
 
+obs.test {
+    it shouldEmit value
+}
 ```
 - `value(predicate: (T) -> Boolean)` 
 ```kotlin
