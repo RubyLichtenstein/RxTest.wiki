@@ -1,12 +1,12 @@
 ### Assertions let us write cleaner code with *should* style. 
 
-#### basic assertions
+#### Basic assertions
 - `should <Matcher>`
 - `shouldHave <Matcher>`
 - `shouldBe <Matcher>`
 - `shouldEmit <Matcher>`
 
-#### specific assertions for the matchers `value` and `never`
+#### Assertions for the matchers `value` and `never`
 - `shouldEmit <T>`
 - `shouldEmit <(T) -> Boolean>`
 - `shouldNeverEmit <T>`
