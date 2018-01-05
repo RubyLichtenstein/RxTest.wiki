@@ -1,4 +1,4 @@
-### Assertions are extension functions that let us write cleaner code with *should* style. 
+### Assertions let us write cleaner code with *should* style. 
 
 #### basic assertions
 - `should <Matcher>`
