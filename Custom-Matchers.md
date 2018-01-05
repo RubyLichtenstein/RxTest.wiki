@@ -1,11 +1,20 @@
-### For creating matcher we have 3 options
-1. From scratch
+### For creating matchers we have 3 options
+
+1. Create matcher from scratch
 2. Wrap existing matcher
 3. Combine matchers with And/Or
 
-#### 1. From scratch
-Using `com.rubylichtenstein.rxtest.matchers.CreateMatcher::createMatcher()`
+#### 1. Create matchers from scratch
+RxTest provide you function for creating matchers, the function located at:
 
+`com.rubylichtenstein.rxtest.matchers.CreateMatcher::createMatcher()`
+
+and take 2 parameters 
+1. assertion: lambda from BaseTestConsumer to boolean, return true for success  
+2. failMessage: to show in case of failing 
+
+Create matcher signature:
+ 
 ```kotlin
 import com.rubylichtenstein.rxtest.matchers.*
 
@@ -13,7 +22,8 @@ fun <T, U : BaseTestConsumer<T, U>> createMatcher(assertion: (BaseTestConsumer<T
                                                   failMessage: String)
         : Matcher<BaseTestConsumer<T, U>> {
 ```
-Examples
+Examples:
+
 - Assert emitted more values than X
 ```kotlin
 import com.rubylichtenstein.rxtest.matchers.*
