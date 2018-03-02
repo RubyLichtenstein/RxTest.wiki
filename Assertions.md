@@ -1,4 +1,4 @@
-### Assertions let us write cleaner code with *should* style. 
+### Assertions is the synthetic sugar for cleaner and more expressive tests in scala _should style_. 
 
 #### Basic assertions
 - `should <Matcher>`
