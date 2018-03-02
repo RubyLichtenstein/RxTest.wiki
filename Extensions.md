@@ -1,4 +1,6 @@
-### *Extensions* are extension functions for the reactive types that let us write test code inside nice test block 
+### *Extensions* let us write our test code inside nice test block.
+
+We have `test` extensions function For each reactive type.
 
 ```kotlin
 Maybe.test{
