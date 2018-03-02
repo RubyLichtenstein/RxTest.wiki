@@ -1,13 +1,12 @@
 #### Matchers are the "state" of the test consumer we want to assert.
 
-Matchers collection is the same as rxjava assertions.
+RxTest Matchers collection is the same as rxjava assertions.
 
 the only difference is that matchers have `should` prefix instead of `assert`.
 
-
 example: `should complete()` instead of `assertComplete()` 
 
-#### Full matchers list
+#### All RxTest matchers
 
 - `complete()`
 - `notComplete()`
